@@ -40,6 +40,7 @@ namespace FirstAPI
             app.MapPost("/api/users", async (UserBase userData) => await CreateUser(users, userData));
             app.MapPut("/api/users", async (UserBase userData) => await UpdateUser(users, userData));
             app.MapDelete("/api/users/{id:int}", async (int id) => await DeleteUser(users, id));
+
             app.MapGet("/", () =>
             {
                 var str = new StringBuilder();
@@ -57,7 +58,7 @@ namespace FirstAPI
                     str.Append($"<p>Id: {user.Id}, Name: {user.Name}, Age: {user.Age}</p>");
                 }
 
-                return Results.Text(str.ToString(), "text/html");
+                return Results.Text(str.ToString(), "text/html", Encoding.UTF8);
             });
 
             app.Run();
